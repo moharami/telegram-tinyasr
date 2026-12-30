@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' file: blob:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>Telegram TinyASR</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="10" x2="4" y2="14"></line>
+            <line x1="8" y1="6" x2="8" y2="18"></line>
+            <line x1="12" y1="3" x2="12" y2="21"></line>
+            <line x1="16" y1="6" x2="16" y2="18"></line>
+            <line x1="20" y1="9" x2="20" y2="15"></line>
+          </svg>
+        </div>
+        <div>
+          <h1>Telegram TinyASR</h1>
+          <p id="subtitle" class="muted"></p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="platformBadge" class="pill muted"></span>
+        <button id="uiLangBtn" class="btn ghost" type="button">فارسی</button>
+      </div>
+    </header>
+
+    <section class="controls card">
+      <div class="control-grid">
+        <label class="field">
+          <span id="lblModelLang"></span>
+          <select id="langSelect"></select>
+        </label>
+
+        <label class="field">
+          <span id="lblAccuracy"></span>
+          <select id="beamSelect">
+            <option value="4" id="optAccurate"></option>
+            <option value="1" id="optFast"></option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span id="lblContext"></span>
+          <input id="contextInput" type="text" dir="auto" />
+        </label>
+      </div>
+
+      <div class="export-bar">
+        <div class="export-checks">
+          <span id="lblAutoSave" class="muted"></span>
+          <label class="check"><input type="checkbox" id="chkTxt" checked /> <span>.txt</span></label>
+          <label class="check"><input type="checkbox" id="chkDocx" checked /> <span>.docx (Word)</span></label>
+          <label class="check"><input type="checkbox" id="chkSrt" /> <span>.srt</span></label>
+          <label class="check"><input type="checkbox" id="chkJson" /> <span>.json</span></label>
+        </div>
+
+        <div class="save-dest">
+          <select id="saveModeSelect">
+            <option value="same" id="optSameDir"></option>
+            <option value="custom" id="optCustomDir"></option>
+          </select>
+          <button id="pickDirBtn" class="btn ghost hidden" type="button"></button>
+        </div>
+      </div>
+
+      <div id="downloadBanner" class="download-banner hidden">
+        <span id="downloadText"></span>
+        <div class="progress-track"><div id="downloadBar" class="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <aside class="queue-pane card">
+        <div id="dropZone" class="drop-zone">
+          <div class="drop-icon">🎙️</div>
+          <div id="dropTitle" class="drop-title"></div>
+          <div id="dropHint" class="drop-hint muted"></div>
+          <div class="drop-buttons">
+            <button id="addFilesBtn" class="btn primary" type="button"></button>
+            <button id="addFolderBtn" class="btn secondary" type="button"></button>
+          </div>
+        </div>
+
+        <div class="queue-header">
+          <span id="queueCount" class="muted"></span>
+          <div class="queue-actions">
+            <button id="runAllBtn" class="btn primary small" type="button" disabled></button>
+            <button id="clearBtn" class="btn ghost small" type="button" disabled></button>
+          </div>
+        </div>
+
+        <ul id="queueList" class="queue-list"></ul>
+      </aside>
+
+      <section class="viewer-pane card">
+        <div id="emptyViewer" class="empty-viewer">
+          <div class="empty-icon">💬</div>
+          <h2 id="emptyTitle"></h2>
+          <p id="emptyDesc" class="muted"></p>
+        </div>
+
+        <div id="activeViewer" class="active-viewer hidden">
+          <div class="viewer-head">
+            <div>
+              <h2 id="viewFileName" dir="auto"></h2>
+              <div id="viewMeta" class="muted small-text"></div>
+            </div>
+            <div class="viewer-btns">
+              <button id="copyBtn" class="btn secondary small" type="button"></button>
+              <button id="saveDocxBtn" class="btn secondary small" type="button"></button>
+              <button id="saveTxtBtn" class="btn secondary small" type="button"></button>
+              <button id="saveSrtBtn" class="btn secondary small" type="button"></button>
+              <button id="revealSrcBtn" class="btn ghost small" type="button"></button>
+            </div>
+          </div>
+
+          <audio id="audioPlayer" controls preload="metadata"></audio>
+
+          <div class="view-tabs">
+            <button class="tab active" data-tab="text" id="tabText" type="button"></button>
+            <button class="tab" data-tab="segments" id="tabSegments" type="button"></button>
+          </div>
+
+          <textarea id="transcriptText" class="transcript-box" dir="auto" spellcheck="false"></textarea>
+          <div id="segmentsList" class="segments-list hidden" dir="auto"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
