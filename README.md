@@ -2,6 +2,17 @@
 
 > Unofficial cross-platform desktop app (**macOS & Windows**) powered by Telegram's open-source [TinyASR](https://github.com/dkaraush/tinyasr) engine (~34 MB models, 75 languages, 100% offline).
 
+## Download (No Coding Required)
+
+Go to the [**Releases page**](https://github.com/moharami/telegram-tinyasr/releases/latest) and download the file for your system:
+
+- **macOS (Apple Silicon M1/M2/M3/M4):** `Telegram-TinyASR-*-mac-arm64.dmg`
+- **macOS (Intel):** `Telegram-TinyASR-*-mac-x64.dmg`
+- **Windows (Installer):** `Telegram-TinyASR-*-win-setup.exe`
+- **Windows (Portable — no install):** `Telegram-TinyASR-*-win-portable.exe`
+
+> Note for macOS: Because the app is not notarized with an Apple Developer ID, on first open you may need to right-click the app → **Open** (or allow it in **System Settings → Privacy & Security**).
+
 ## Features
 
 - **100% Offline & Private** — Speech recognition runs completely locally on your computer via WebAssembly SIMD (`tinyasr-relaxed.wasm`). No audio ever leaves your machine.
